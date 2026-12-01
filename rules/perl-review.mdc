@@ -15,6 +15,12 @@ Do not suggest guards, intermediate variables, or "unsafe dereference" findings 
 
 Treat `//`, `defined`, and explicit `throw` as the intended handling downstream — not a bug to fix in the chain itself.
 
+## Optional scalars — style nits only (not a hard fail)
+
+**Low priority.** Do not block a PR or request changes solely because of `!defined $x || $x eq ''` on optional string scalars.
+
+When **you are already editing those lines**, and **`0` / `"0"` are not valid** for that value, a brief nit to use **`return $x unless $x`** / **`return $x if !$x`** is fine — see **`perl-style.mdc`** — Scalar optional values. Skip the nit when the longer form is intentional (`undef` vs `''`, numeric zero, `length`, refs). Do not flag existing unrelated code for this.
+
 ```markdown
 # BAD review comment — never write this
 Medium — unsafe domain_list access: ->[0] on empty rows will throw before // 'Unavailable'

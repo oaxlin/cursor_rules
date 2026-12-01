@@ -270,6 +270,21 @@ throw 'missing certificate' unless $args->{'certificate'};
 @errors = ('Unknown error') unless @errors;
 ```
 
+## Scalar optional values (early return / passthrough)
+
+When a scalar is optional and **`0` and `"0"` are not valid data** (names, domains, emails, opaque string ids), prefer one falsiness check. Boolean context does not warn on `undef`; string `eq ''` on `undef` can.
+
+```perl
+# PREFERRED — when falsy means "missing" and numeric zero is not valid
+return $var unless $var;
+return $var if !$var;
+
+# NOT PREFERRED — redundant when falsiness is enough
+return $var if !defined $var || $var eq '';
+```
+
+Do **not** collapse to `unless $var` when **numeric `0` is valid**, when **DBI row counts** may be `0E0` (see above), when **non-empty text** is required (`length` / PEM / tokens), when **ref type** must be checked, or when **`undef` and `''` must differ**.
+
 ## POD
 
 * Use the standard Plain Old Documentation (POD) format for modules.
